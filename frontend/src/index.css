@@ -1,0 +1,306 @@
+:root {
+  --primary: #2B4C3B; /* Elegant dark green text */
+  --bg-offwhite: #F9FAF8; /* Soft background */
+  --card-mint: #E4F1EB; /* Mint green for AI bubbles and Meditation card */
+  --card-purple: #F3EEF9; /* Light purple for Affirmations card */
+  --card-white: #FFFFFF;
+  --text-main: #333333;
+  --accent-red: #E63946; /* For recording pulse */
+  --accent-orange: #FCA311; /* For thinking spinner */
+}
+
+/* GLOBAL MOBILE-FIRST RESET */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  font-family: 'Inter', -apple-system, sans-serif; /* Clean font */
+  background-color: var(--bg-offwhite);
+  color: var(--text-main);
+  overflow: hidden; /* Prevent body scroll, handle in containers */
+}
+
+.mobile-view-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 800px; /* Tablet upper limit */
+  margin: 0 auto;
+  position: relative;
+  box-shadow: 0 0 15px rgba(0,0,0,0.02);
+  background: var(--bg-offwhite);
+}
+
+/* HEADER STYLING */
+.app-header {
+  background: #FFFFFF;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #EDEDED;
+  z-index: 10;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.status-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.status-container p { margin: 0; color: #666; }
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.connected .status-dot { background-color: #25D366; }
+.disconnected .status-dot { background-color: var(--accent-red); }
+
+/* HERO SECTION (A Moment for You) */
+.hero-section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.hero-section h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #222;
+  margin: 0 0 8px 0;
+  margin-top: -10px;
+}
+
+.hero-section .subtitle {
+  font-size: 0.95rem;
+  color: #666;
+  margin: 0;
+}
+
+/* THE MAIN CENTRAL MIC CTA */
+.main-mic-area {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.main-mic-btn {
+  background-color: rgba(43, 76, 59, 0.1);
+  color: var(--primary);
+  border: none;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  font-size: 1.6rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 0 10px rgba(43, 76, 59, 0.03); /* Soft outer ring */
+  transition: all 0.3s ease;
+}
+
+.main-mic-btn.listening {
+  background-color: var(--accent-red);
+  color: #fff;
+  animation: pulseMicArea 1.5s infinite;
+  box-shadow: 0 0 0 rgba(230, 57, 70, 0.6);
+}
+
+.main-mic-btn.thinking {
+  background-color: var(--accent-orange);
+  color: #fff;
+  animation: spinSlowArea 3s linear infinite;
+}
+
+.mic-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin-top: 15px;
+}
+
+/* QUICK SESSIONS AREA (Rituals) */
+.wellness-modules-area {
+  padding: 0 20px 20px 20px;
+}
+
+.wellness-modules-area h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr); /* Single column for phone */
+  gap: 12px;
+}
+
+.module-card {
+  background: #FFFFFF;
+  padding: 20px;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  transition: transform 0.2s;
+  border: 1px solid transparent;
+}
+
+.module-card:active {
+  transform: scale(0.98);
+}
+
+.card-icon {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.module-card h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #222;
+}
+
+.module-card p {
+  margin: 5px 0 0 0;
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* AI bubble color on specific cards */
+.meditation-card:hover, .breathing-card:hover {
+  background: var(--card-mint);
+  border-color: var(--primary);
+}
+.affirmations-card:hover {
+  background: var(--card-purple);
+  border-color: #6A1B9A;
+}
+
+/* CHAT HISTORY BACKGROUND */
+.chat-history-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 20px 15px 100px 15px; /* Huge bottom padding to keep chat visible above dock */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg-offwhite);
+  border-top: 1px solid #EDEDED;
+}
+
+.empty-state {
+  text-align: center;
+  color: #888;
+  margin-top: 40px;
+  font-size: 0.9rem;
+}
+
+/* CHAT BUBBLES STYLING with Timestamps */
+.message-row {
+  display: flex;
+  width: 100%;
+}
+
+.user-row { justify-content: flex-end; }
+.ai-row { justify-content: flex-start; }
+
+.chat-bubble {
+  max-width: 75%;
+  padding: 10px 12px 6px 12px;
+  border-radius: 16px;
+  word-wrap: break-word;
+  animation: popBubble 0.3s ease-out forwards;
+}
+
+.bubble-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.bubble-timestamp {
+  margin: 4px 0 0 0;
+  font-size: 0.75rem;
+  color: #999;
+  text-align: right;
+  font-weight: 500;
+}
+
+.user-bubble {
+  background-color: var(--primary); /* WhatsApp User style */
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+}
+.user-bubble .bubble-timestamp { color: rgba(255,255,255,0.7); }
+
+.ai-bubble {
+  background-color: var(--card-mint); /* Softer AI style based on design */
+  color: #222;
+  border-bottom-left-radius: 4px;
+}
+
+/* BOTTOM FIXED DOCK (Instruction text) */
+.bottom-dock {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  padding: 15px 0;
+  border-top: 1px solid #EDEDED;
+  text-align: center;
+  z-index: 5;
+}
+
+.dock-instruction {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ANIMATIONS */
+@keyframes popBubble {
+  0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pulseMicArea {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.7); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(230, 57, 70, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(230, 57, 70, 0); }
+}
+
+@keyframes spinSlowArea {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(0.95) rotate(180deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+/* TABLET RESPONSIVENESS (Grid layout changes) */
+@media (min-width: 600px) {
+  .hero-section h2 { font-size: 2.6rem; }
+  .card-row { grid-template-columns: repeat(3, 1fr); /* Three column grid */ }
+  .mobile-view-container { border-radius: 20px; height: 95vh; margin-top: 2vh; }
+}
