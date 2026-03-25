@@ -4,7 +4,6 @@
 ![kalmly ui](https://github.com/user-attachments/assets/0f5aa547-c258-49b2-b157-f36b5bf150c6)
 
 
-*(Note: Replace this link with a screenshot of your actual UI!)*
 
 ## 🧠 The Problem
 Mental health and wellness applications today suffer from two major flaws:
